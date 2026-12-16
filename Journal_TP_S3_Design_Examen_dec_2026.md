@@ -11,8 +11,8 @@
 |---|---|
 | Promotion |DSP6 |
 | Groupe (numéro ou nom) | |
-| Lien du dépôt Git | |
-| SGBD choisi (MySQL ou PostgreSQL) | |
+| Lien du dépôt Git |https://github.com/volatahiana/examen-20261216.git |
+| SGBD choisi (MySQL ou PostgreSQL) |MySQL |
 | Heure de début du TP |8h30 |
 | Heure de fin du TP | |
 

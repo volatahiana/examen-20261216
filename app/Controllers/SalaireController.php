@@ -61,18 +61,15 @@ class SalaireController
         $date = (string) ($_POST['date'] ?? '2026-12-01');
 
         if (
-            !$this->dateValide($date)
-            || !is_numeric($faible)
+            !is_numeric($faible)
             || !is_numeric($fort)
             || (float) $faible < 0
-            || (float) $faible > 100
-            || (float) $fort < 0
             || (float) $fort > 100
             || (float) $faible > (float) $fort
         ) {
             setFlash(
                 'error',
-                'Date ou taux invalide : utilisez une date valide et 0 ≤ taux faible ≤ taux fort ≤ 100.'
+                'Taux invalides : utilisez 0 ≤ taux faible ≤ taux fort ≤ 100.'
             );
         } else {
             $model = new SalaireModel(Flight::db());
@@ -91,13 +88,8 @@ class SalaireController
         $minimum = str_replace(',', '.', trim((string) ($_POST['recette_min'] ?? '')));
         $date = (string) ($_POST['date'] ?? '2026-12-01');
 
-        if (
-            (int) $id <= 0
-            || !$this->dateValide($date)
-            || !is_numeric($minimum)
-            || (float) $minimum < 0
-        ) {
-            setFlash('error', 'Date ou recette minimum invalide.');
+        if ((int) $id <= 0 || !is_numeric($minimum) || (float) $minimum < 0) {
+            setFlash('error', 'Recette minimum invalide.');
         } else {
             $model = new SalaireModel(Flight::db());
             $model->updateRecetteMin((int) $id, (float) $minimum);
@@ -112,11 +104,8 @@ class SalaireController
 
     private function dateValide(string $date): bool
     {
-        $objet = \DateTimeImmutable::createFromFormat('!Y-m-d', $date);
-        $erreurs = \DateTimeImmutable::getLastErrors();
+        $objet = \DateTime::createFromFormat('Y-m-d', $date);
 
-        return $objet !== false
-            && ($erreurs === false || ($erreurs['warning_count'] === 0 && $erreurs['error_count'] === 0))
-            && $objet->format('Y-m-d') === $date;
+        return $objet !== false && $objet->format('Y-m-d') === $date;
     }
 }

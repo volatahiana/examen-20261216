@@ -1,13 +1,17 @@
 <?php
-// Initialise la base de la coopérative : php database/init.php
-$pdo = new PDO('sqlite:' . __DIR__ . '/app.sqlite');
-$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-$pdo->exec('DROP TABLE IF EXISTS etudiant');
 
-$schema = file_get_contents(__DIR__ . '/../sql/01_schema.sql');
-if ($schema === false) {
-    throw new RuntimeException('Impossible de lire sql/01_schema.sql');
+// Crée ou réinitialise la base SQLite : php database/init.php
+$databasePath = __DIR__ . '/cooperative.sqlite';
+$schemaPath = __DIR__ . '/../sql/01_schema.sql';
+
+if (!file_exists($schemaPath)) {
+    fwrite(STDERR, "Script SQL introuvable : {$schemaPath}\n");
+    exit(1);
 }
 
-$pdo->exec($schema);
-echo "Base de la coopérative créée : database/app.sqlite\n";
+$pdo = new PDO('sqlite:' . $databasePath);
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$pdo->exec('PRAGMA foreign_keys = ON');
+$pdo->exec(file_get_contents($schemaPath));
+
+echo "Base SQLite créée : {$databasePath}\n";
